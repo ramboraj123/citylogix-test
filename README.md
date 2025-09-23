@@ -45,6 +45,28 @@ Efficient access and query performance were critical, so indexes were created th
 
 This indexing strategy balances read performance optimization (important for the inspection and work order queries) and acceptable write overhead.
 
+
+---
+
+## Project Files Explanation
+
+- **01_schema.sql**  
+  Defines the full database schema for `assets`, `inspections`, and `work_orders` tables including constraints, primary and foreign keys, and indexes.
+
+- **02_sample_data.sql**  
+  Contains deterministic sample data inserts for assets, inspections, and work orders with valid UUIDs and relationships, ensuring the database can be populated to test all queries.
+
+- **03_queries.sql**  
+  Includes the four required SQL queries:  
+  a) Latest inspection per asset  
+  b) Assets with more than two failed inspections in last 6 months  
+  c) Top 5 assets by recent work orders plus last order date  
+  d) Average inspection score for a given asset type by city district
+
+These files are structured to be loaded and executed in order to setup the database, populate it with sample data, and allow easy verification of required queries.
+
+---
+
 ---
 
 ## Setup and Usage Instructions
