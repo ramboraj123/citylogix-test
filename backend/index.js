@@ -1,17 +1,20 @@
 import express from 'express';
 import router from './routes.js';
 import pool from './db.js';
+import cors from 'cors';
+import logger from './logger.js';
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 pool
   .query('SELECT NOW()')
-  .then((res) => console.log('Database connected:', res.rows[0].now))
-  .catch((err) => console.error('Database connection error:', err));
+  .then((res) => logger.info('Database connected: %s', res.rows[0].now))
+  .catch((err) => logger.error('Database connection error: %s', err));
 
 app.use((req, res, next) => {
-  console.log(`Incoming request: ${req.method} ${req.url}`);
+  logger.info(`${req.method} ${req.url}`);
   next();
 });
 
@@ -23,5 +26,5 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  logger.info(`Server is running on port ${PORT}`);
 });
