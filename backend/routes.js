@@ -1,5 +1,8 @@
 import express from 'express';
-import { getInspections, validateAssetId } from './controllers/assetsController.js';
+import {
+  getInspections,
+  validateAssetId,
+} from './controllers/assetsController.js';
 import {
   createWorkOrderHandler,
   validateWorkOrder,
@@ -7,7 +10,7 @@ import {
 
 const router = express.Router();
 
-router.get('/assets/:id/inspections', getInspections);
+router.get('/assets/:id/inspections', validateAssetId, getInspections);
 router.post('/workorders', validateWorkOrder, createWorkOrderHandler);
 
 export default router;
