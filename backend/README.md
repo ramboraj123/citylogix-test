@@ -55,8 +55,6 @@ The API server will start on the port specified by `PORT` in `.env` (default `30
 Use tools like Postman or curl to test endpoints.  
 Examples:
 
-- **Get inspections for asset:**
-
 GET http://localhost:3000/assets/:id/inspections
 
 POST http://localhost:3000/workorders
