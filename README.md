@@ -67,8 +67,6 @@ These files are structured to be loaded and executed in order to setup the datab
 
 ---
 
----
-
 ## Setup and Usage Instructions
 
 ### Prerequisites
